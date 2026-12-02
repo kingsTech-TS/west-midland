@@ -1,23 +1,46 @@
 "use client"
 
 import { motion } from "framer-motion"
+import { ArrowUpRight } from "lucide-react"
+import { site } from "@/lib/site"
 
 export default function Footer() {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="bg-green-900/90 text-white">
-        {/* Bottom Bar */}
-        <motion.div
-          className="border-t border-emerald-500/50 mt-5 pt-8 text-center"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          viewport={{ once: true }}
-        >
-          <p className="text-white ">© {currentYear} "Usmanu Danfodiyo Library E-resources. All rights reserved.</p>
-        </motion.div>
-    
-   </footer>
+    <footer className="relative mt-10 border-t border-navy-100 bg-white">
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold to-transparent" />
+      <motion.div
+        className="flex flex-col items-center gap-6 px-4 py-10 text-center sm:px-6 md:flex-row md:justify-between md:text-left lg:px-10"
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        viewport={{ once: true }}
+      >
+        <div className="flex items-center gap-4">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={site.logo} alt="" className="h-14 w-auto object-contain" />
+          <div className="leading-tight">
+            <p className="font-semibold text-navy">{site.name}</p>
+            <p className="mt-0.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-600">{site.tagline}</p>
+          </div>
+        </div>
+
+        <div className="flex flex-col items-center gap-2 md:items-end">
+          <a
+            href={site.universityUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-1.5 text-sm font-medium text-navy transition-colors hover:text-gold-600"
+          >
+            westmidlands.edu.ng
+            <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </a>
+          <p className="text-xs text-navy-400">
+            © {currentYear} {site.name} Library E-Resources. All rights reserved.
+          </p>
+        </div>
+      </motion.div>
+    </footer>
   )
 }

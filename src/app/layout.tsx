@@ -1,42 +1,45 @@
 // app/layout.tsx
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
+import type { Metadata, Viewport } from "next"
+import { Geist, Geist_Mono } from "next/font/google"
+import "./globals.css"
+import { site } from "@/lib/site"
+import MotionProvider from "@/components/motion-provider"
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
   display: "swap",
-});
+})
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
   display: "swap",
-});
+})
 
 export const metadata: Metadata = {
   title: {
-    default: "Usmanu Danfodiyo University",
-    template: "%s | Usmanu Danfodiyo University",
+    default: `${site.name} — Library E-Resources`,
+    template: `%s | ${site.name}`,
   },
-  description:
-    "Explore Usmanu Danfodiyo University digital resources — books, journals, research tools, and academic databases.",
-  icons: {
-    icon: "/favicon.ico",
-  },
-};
+  description: `Explore ${site.name} digital resources — books, journals, research tools, and academic databases.`,
+  // Favicon + apple touch icon come from src/app/icon.png and src/app/apple-icon.png (copies of public/icon/fav.png).
+}
+
+export const viewport: Viewport = {
+  themeColor: "#17264A",
+}
 
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode;
+  children: React.ReactNode
 }>) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body className="antialiased bg-white text-gray-900">
-        {children}
+      <body className="font-sans antialiased bg-ivory text-navy-900">
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
-  );
+  )
 }
