@@ -102,11 +102,11 @@ export default function ResourcesExplorer() {
             {/* Main tile */}
             <motion.div
               variants={tile}
-              className="relative overflow-hidden rounded-[2rem] bg-navy p-7 text-white sm:p-10 md:col-span-4 md:row-span-2"
+              className="relative overflow-hidden rounded-[1.75rem] bg-navy p-6 text-white sm:p-8 md:col-span-4 md:row-span-2"
             >
               <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_right,black_10%,transparent_70%)]" />
               <motion.div
-                className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-gold/25 blur-3xl"
+                className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-gold/25 blur-3xl"
                 animate={{ scale: [1, 1.2, 1], opacity: [0.6, 1, 0.6] }}
                 transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
               />
@@ -122,18 +122,18 @@ export default function ResourcesExplorer() {
                   {site.shortName} Library
                 </span>
 
-                <h1 className="mt-6 text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl xl:text-7xl">
+                <h1 className="mt-4 text-3xl font-bold leading-[1.05] tracking-tight sm:text-5xl xl:text-6xl">
                   Electronic
                   <br />
                   <span className="text-gold-gradient">Resources.</span>
                 </h1>
 
-                <p className="mt-5 max-w-xl text-sm leading-relaxed text-navy-200 sm:text-base">
+                <p className="mt-4 max-w-xl text-sm leading-relaxed text-navy-200">
                   Access over 10 million electronic volumes through our curated collection of academic databases,
                   journals and digital libraries supporting research across every discipline.
                 </p>
 
-                <label className="group relative mt-8 flex max-w-xl items-center rounded-2xl border border-white/15 bg-white/10 backdrop-blur-md transition-all focus-within:border-gold/70 focus-within:bg-white/15 focus-within:ring-4 focus-within:ring-gold/20 md:mt-auto md:translate-y-0">
+                <label className="group relative mt-6 flex max-w-xl items-center rounded-xl border border-white/15 bg-white/10 backdrop-blur-md transition-all focus-within:border-gold/70 focus-within:bg-white/15 focus-within:ring-4 focus-within:ring-gold/20 md:mt-auto md:translate-y-0">
                   <Search className="ml-5 h-5 w-5 shrink-0 text-navy-200 transition-colors group-focus-within:text-gold" />
                   <span className="sr-only">Search databases</span>
                   <input
@@ -141,7 +141,7 @@ export default function ResourcesExplorer() {
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                     placeholder="Search databases, subjects or keywords…"
-                    className="h-14 w-full bg-transparent px-4 text-base text-white placeholder:text-navy-300 focus:outline-none"
+                    className="h-12 w-full bg-transparent px-4 text-sm sm:text-base text-white placeholder:text-navy-300 focus:outline-none"
                   />
                   <AnimatePresence>
                     {searchTerm && (
@@ -166,15 +166,15 @@ export default function ResourcesExplorer() {
             <motion.div
               variants={tile}
               whileHover={{ rotate: -1, y: -4 }}
-              className="relative overflow-hidden rounded-[2rem] bg-gold p-7 text-navy md:col-span-2"
+              className="relative overflow-hidden rounded-[1.75rem] bg-gold p-6 text-navy md:col-span-2"
             >
               <motion.div
-                className="absolute -bottom-16 -right-16 h-48 w-48 rounded-full border-[18px] border-navy/10"
+                className="absolute -bottom-14 -right-14 h-40 w-40 rounded-full border-[16px] border-navy/10"
                 animate={{ rotate: 360 }}
                 transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
               />
-              <BookOpen className="relative h-7 w-7" />
-              <div className="relative mt-8 text-5xl font-black tracking-tight sm:text-6xl">
+              <BookOpen className="relative h-6 w-6" />
+              <div className="relative mt-5 text-4xl font-black tracking-tight sm:text-5xl">
                 <CountUp to={10} suffix="M+" />
               </div>
               <p className="relative mt-1 text-sm font-medium text-navy/80">Electronic volumes at your fingertips</p>
@@ -183,16 +183,16 @@ export default function ResourcesExplorer() {
             {/* Stats tile */}
             <motion.div
               variants={tile}
-              className="rounded-[2rem] border border-navy-100 bg-white p-6 shadow-[0_20px_40px_-30px_rgba(23,38,74,0.5)] md:col-span-2"
+              className="rounded-[1.75rem] border border-navy-100 bg-white p-5 shadow-[0_20px_40px_-30px_rgba(23,38,74,0.5)] md:col-span-2"
             >
               <ul className="divide-y divide-navy-100">
                 {miniStats.map(({ to, suffix, label, icon: Icon }) => (
-                  <li key={label} className="flex items-center gap-4 py-3 first:pt-0 last:pb-0">
-                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-navy-50 text-navy">
+                  <li key={label} className="flex items-center gap-3 py-2.5 first:pt-0 last:pb-0">
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-navy-50 text-navy">
                       <Icon className="h-5 w-5" />
                     </span>
                     <span className="flex-1 text-sm text-navy-500">{label}</span>
-                    <span className="text-lg font-bold text-navy">
+                    <span className="text-base font-bold text-navy">
                       <CountUp to={to} suffix={suffix} />
                     </span>
                   </li>
@@ -242,7 +242,7 @@ export default function ResourcesExplorer() {
             </div>
 
             {/* Mobile / tablet discipline chips (sidebar takes over on lg) */}
-            <div className="no-scrollbar sticky top-[68px] z-30 -mx-4 mt-5 flex gap-2 overflow-x-auto bg-ivory/85 px-4 py-3 backdrop-blur-md sm:-mx-6 sm:px-6 lg:hidden">
+            <div className="no-scrollbar sticky top-[88px] z-30 -mx-4 mt-5 flex gap-2 overflow-x-auto bg-ivory/85 px-4 py-3 backdrop-blur-md sm:-mx-6 sm:px-6 lg:hidden">
               {categories.map((category) => {
                 const active = category === selectedCategory
                 return (

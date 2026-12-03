@@ -26,13 +26,13 @@ export default function Sidebar({ categories, counts, selected, onSelect }: Prop
           <motion.img
             src={site.logo}
             alt={`${site.name} logo`}
-            className="h-20 w-auto object-contain"
+            className="h-24 w-auto object-contain"
             whileHover={{ rotate: -3, scale: 1.05 }}
             transition={{ type: "spring", stiffness: 300, damping: 14 }}
           />
         </Link>
-        <p className="mt-5 text-lg font-semibold leading-snug text-navy">{site.name}</p>
-        <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-600">{site.tagline}</p>
+        <p className="mt-5 text-xl font-semibold leading-snug text-navy">{site.name}</p>
+        <p className="mt-1 text-xs font-semibold uppercase tracking-[0.22em] text-gold-600">{site.tagline}</p>
       </div>
 
       <div className="mx-7 h-px bg-gradient-to-r from-gold/70 via-navy-100 to-transparent" />

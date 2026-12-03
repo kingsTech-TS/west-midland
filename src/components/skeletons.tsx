@@ -63,7 +63,7 @@ export function PageSkeleton() {
         {/* mobile bar */}
         <div className="mb-4 flex items-center justify-between lg:hidden">
           <div className="flex items-center gap-3">
-            <div className="skeleton h-11 w-12 rounded-lg" />
+            <div className="skeleton h-14 w-14 rounded-lg" />
             <div className="skeleton h-4 w-40" />
           </div>
           <div className="skeleton h-8 w-24 rounded-full" />
@@ -71,16 +71,16 @@ export function PageSkeleton() {
 
         {/* bento */}
         <div className="grid gap-4 md:grid-cols-6">
-          <div className="rounded-[2rem] bg-navy p-8 md:col-span-4 md:row-span-2">
+          <div className="rounded-[1.75rem] bg-navy p-6 sm:p-8 md:col-span-4 md:row-span-2">
             <div className="skeleton skeleton-dark h-3 w-32" />
-            <div className="skeleton skeleton-dark mt-6 h-14 w-3/5" />
-            <div className="skeleton skeleton-dark mt-3 h-14 w-2/5" />
-            <div className="skeleton skeleton-dark mt-6 h-4 w-4/5" />
+            <div className="skeleton skeleton-dark mt-4 h-11 w-3/5" />
+            <div className="skeleton skeleton-dark mt-3 h-11 w-2/5" />
+            <div className="skeleton skeleton-dark mt-4 h-4 w-4/5" />
             <div className="skeleton skeleton-dark mt-2 h-4 w-3/5" />
-            <div className="skeleton skeleton-dark mt-10 h-14 max-w-xl rounded-2xl" />
+            <div className="skeleton skeleton-dark mt-6 h-12 max-w-xl rounded-xl" />
           </div>
-          <div className="skeleton h-48 rounded-[2rem] bg-gold-100 md:col-span-2" />
-          <div className="skeleton h-48 rounded-[2rem] md:col-span-2" />
+          <div className="skeleton h-40 rounded-[1.75rem] bg-gold-100 md:col-span-2" />
+          <div className="skeleton h-40 rounded-[1.75rem] md:col-span-2" />
         </div>
 
         <div className="skeleton mt-14 h-3 w-28" />

@@ -23,6 +23,23 @@ export const databases: Database[] = [
     url: "https://www.jstor.org/",
     stats: { articles: "12M+", journals: "3,000+", books: "75,000+" },
   },
+  {
+    id: 21,
+    name: "Research4Life",
+    category: "Sharia Law, Accounting, Treasury Management, Marketing, Taxation, Demography, Entrepreneurship and Innovation, Cybersecurity, Software Engineering, Nutrition, Optometry, Mechanical Engineering",
+    description:
+      "Provides access to five research programs (HINARI, AGORA, OARE, ARDI, and GOALI) supporting research in health, agriculture, environmental science, development, innovation, and law in developing countries.",
+    features: [
+      "Access to peer-reviewed journals",
+      "Global research collaboration",
+      "Thematic portals",
+      "Free/low-cost access for eligible institutions",
+    ],
+    subjects: ["Health", "Agriculture", "Environment", "Innovation", "Law"],
+    logo: "/research.png",
+    url: "https://login.research4life.org/tacgw/login.cshtml",
+    stats: { programs: 5, institutions: "10,000+", countries: "120+" },
+  },
 
   {
     id: 2,
@@ -285,23 +302,6 @@ export const databases: Database[] = [
     logo: "/open_Acc.png",
     url: "https://oapen.org/",
     stats: { books: "25,000+", publishers: "300+", languages: "15+" },
-  },
-  {
-    id: 21,
-    name: "Research4Life",
-    category: "Sharia Law, Accounting, Treasury Management, Marketing, Taxation, Demography, Entrepreneurship and Innovation, Cybersecurity, Software Engineering, Nutrition, Optometry, Mechanical Engineering",
-    description:
-      "Provides access to five research programs (HINARI, AGORA, OARE, ARDI, and GOALI) supporting research in health, agriculture, environmental science, development, innovation, and law in developing countries.",
-    features: [
-      "Access to peer-reviewed journals",
-      "Global research collaboration",
-      "Thematic portals",
-      "Free/low-cost access for eligible institutions",
-    ],
-    subjects: ["Health", "Agriculture", "Environment", "Innovation", "Law"],
-    logo: "/research.png",
-    url: "https://login.research4life.org/tacgw/login.cshtml",
-    stats: { programs: 5, institutions: "10,000+", countries: "120+" },
   },
   {
       id: 22,
